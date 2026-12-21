@@ -7,7 +7,7 @@ Local AI, edge inference, and data visualization. This catalog distinguishes pub
 ## Featured
 
 - **[SightVault](https://github.com/DDDD-433/SightVault/tree/desktop/native-packaging)** (Team prototype): Private, offline screenshot search for Mac: semantic retrieval, exact OCR search, and local image analysis. The prepared demo passed 17 of 17 retrieval checks; Windows parity is unverified.
-- **OpenMusic Studio** (Local Windows build): Desktop workstation for local music generation, takes, playback, and WAV export. The unpacked Windows 1.0.0 build passed a live 15-second ACE-Step generation check. Source and binaries are not published here.
+- **[OpenMusic Studio](https://github.com/DDDD-433/openmusic-studio)** (Public source, Windows build): Desktop workstation for local music generation, takes, playback, and WAV export. The unpacked Windows 1.0.0 build passed a live 15-second ACE-Step generation check. The source is public; model weights and installers are not included.
 - **[J-Space Local](https://github.com/DDDD-433/j-space-local)** (Mac research tool): Packaged Jacobian Lens workbench. A pinned MiniCPM5-1B checkpoint validated execution, not interpretability quality.
 - **[CityPulse](https://citypulse-nyc-observatory.subindia99.chatgpt.site/)** (Public demo): NYC time slider comparing 311 requests, noise complaints, and Citi Bike departures across one historical week.
 
