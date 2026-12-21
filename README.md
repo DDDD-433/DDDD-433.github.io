@@ -29,7 +29,9 @@ Local AI, edge inference, and data visualization. This catalog distinguishes pub
 - **[Steam Audience Lifecycles](https://github.com/DDDD-433/steam-audience-lifecycles)** (Public case study): Twelve games and 144 game-months; compares average concurrent players with a first-month baseline, not cohort retention.
 - **[Text Topic Map](https://github.com/DDDD-433/text-topic-map)** (Published prototype): Interactive topic map for 2,126 BBC News articles.
 - **DataVerse Atlas** (Local V1 prototype): Interactive 2D and 3D dataset map with a bundled 51-dataset demo; no public deployment verified.
-- **Facility Escape** (Local Windows release candidate): Godot build with packaging and smoke tests; a complete playthrough is unverified.
+- **[Facility Escape](https://github.com/DDDD-433/facility-escape)** (Public source): Isometric Godot action-adventure. The original Windows build had smoke tests; a complete playthrough is unverified.
+- **[BYTEFALL](https://github.com/DDDD-433/bytefall)** (Public source): A small Godot arcade shooter with original pixel assets.
+- **[Neon Cutline](https://github.com/DDDD-433/neon-cutline)** (Public source): Three.js and TypeScript cyberpunk idle-combat prototype; production build and eight unit tests passed.
 - **[Don’t Stop Shooting](https://github.com/DDDD-433/dont-stop-shooting)** (Browser game prototype): Small TypeScript and Phaser recoil arcade game.
 - **[NorthBridge Business Advisors](https://northbridge-business-advisors.subindia99.chatgpt.site/)** (Public design demo): Business advisory site concept, not a live advisory business.
 - **[Coursework and early experiments](https://github.com/DDDD-433/DDDD-433.github.io/blob/main/pyLibs4DSAndNobelLaureatesDataset%20(1).ipynb)** (Archive): Original Nobel laureates notebook, MistralDataQuest, and older sentiment and visualization projects remain available in their original repositories.
