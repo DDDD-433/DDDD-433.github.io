@@ -1,8 +1,44 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digvijay Singh | Projects</title><meta name="description" content="Full project directory for Digvijay Singh."><link rel="stylesheet" href="assets/portfolio.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digvijay Singh | Projects</title><meta name="description" content="Full project directory for Digvijay Singh."><link rel="icon" href="data:,"><style id="portfolio-css">
+:root{color-scheme:light;--paper:#eee9db;--white:#f8f3e7;--ink:#21251f;--muted:#4c5146;--accent:#744015;--line:#b7b1a0;--panel:#222920;--screen:#f4ca77;--soft:#e8dfca;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}[hidden]{display:none!important}
+.wrap{width:min(1200px,calc(100% - 2 * clamp(16px,5vw,74px)));margin-inline:auto}
+a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;z-index:2;left:1rem;top:1rem;background:var(--white);padding:.6rem .8rem;transform:translateY(calc(-100% - 1rem))}.skip:focus{transform:none}
+.site-header{background:var(--panel);border-bottom:3px solid #ba8340;color:var(--white)}.site-header a{color:inherit}
+.header-row{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:.65rem 1rem}
+.wordmark{font-weight:750;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.monogram{border:1px solid #a78654;color:var(--screen);padding:.24rem .36rem;font:700 .84rem var(--mono);letter-spacing:-.05em}
+nav,.hero-links,.footer{display:flex;gap:.65rem 1.25rem;flex-wrap:wrap;align-items:center}nav a{font:650 .76rem/1.3 var(--mono)}nav a[aria-current]{color:var(--screen)}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1;letter-spacing:-.06em;font-weight:790}h1{font-size:clamp(3.25rem,8.3vw,8rem);line-height:.87}h1 em{font-family:Georgia,serif;font-weight:500;color:var(--accent)}h2{font-size:clamp(2.1rem,4.5vw,3.9rem)}h3{font-size:clamp(1.8rem,4.2vw,3.4rem)}
+.kicker{font:700 .76rem/1.4 var(--mono);color:var(--accent);letter-spacing:.07em;text-transform:uppercase;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.85fr);gap:clamp(22px,5vw,75px);align-items:center;padding-block:clamp(40px,6vw,90px);border-bottom:1px solid var(--line)}
+.hero h1{margin:.25em 0 .23em}.lead{color:var(--muted);font-size:clamp(1rem,1.45vw,1.2rem);max-width:53ch}
+.hero-links{margin-top:1.45rem}.button{display:inline-block;padding:.66rem .9rem;background:var(--panel);color:var(--white);font-weight:700;text-decoration:none;border:1px solid var(--panel);box-shadow:3px 3px 0 #b88a50}.button:hover{color:var(--screen)}
+.text-link,.project-grid a,.evidence a{font-weight:700}
+.hero-note{color:var(--white);background:var(--panel);padding:clamp(15px,2.25vw,27px);border:1px solid var(--panel);box-shadow:5px 5px 0 #c4ab81}
+.hero-note a,.hero-note .kicker{color:var(--screen)}.note-title{font-size:1.45rem;font-weight:760;letter-spacing:-.045em;margin:.1rem 0 .6rem}
+.hero-note ul{list-style:none;padding:0}.hero-note li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid #65705e;padding:.43rem 0}.hero-note li a{font-size:.88rem;font-weight:650}
+.instrument{color:var(--screen);margin-bottom:1rem;border:1px solid #745e3d;background:#20251e;padding:0 9px .3rem}.instrument svg{width:100%;height:clamp(70px,7vw,105px);display:block}.instrument span{font:600 .66rem/1 var(--mono);letter-spacing:.12em}.dial-grid{fill:none;stroke:#535745;stroke-width:1}.dial-wave{stroke:currentColor;stroke-width:2;fill:none}.instrument circle:first-of-type{fill:currentColor}
+.projects{padding-top:clamp(33px,5vw,64px)}.section-heading{display:grid;gap:.4rem;margin-bottom:1.05rem}.section-heading .kicker{display:flex;align-items:center;gap:.8rem}.section-heading .kicker:after{content:"";height:1px;background:var(--line);flex:1}
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--line);border-left:4px solid var(--accent);margin-bottom:.9rem;background:var(--white)}
+.feature-copy,.evidence,.project-grid article{padding:clamp(16px,2.8vw,32px)}
+.feature-copy h3{margin:.24em 0 .23em}.feature-copy p:not(.kicker),.evidence p:not(.kicker),.project-grid p:not(.kicker){margin-bottom:.72rem;color:var(--muted)}
+.feature-copy p.feature-lead{color:var(--ink);font-weight:700}
+.evidence{background:var(--soft);border-left:1px solid var(--line)}.evidence p.numbers{font:700 clamp(1.9rem,4vw,3.45rem)/1.02 var(--mono);letter-spacing:-.07em;margin:.28rem 0 .5rem;color:var(--ink)}.numbers span{font:500 .54em var(--mono);color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);padding:1px}
+.project-grid article{background:var(--white)}.project-grid h3{font-size:clamp(1.5rem,3vw,2.15rem);margin:.28rem 0 .56rem}.project-grid article a+a{margin-left:.65rem}
+.footer{border-top:1px solid var(--line);margin-top:3.5rem;padding-block:1.1rem 2rem;font:650 .8rem/1.5 var(--mono)}
+.directory{padding-block:3rem 1rem}.directory>header{padding:0 0 1.5rem;border-bottom:2px solid var(--ink)}.directory h1{font-size:clamp(3.2rem,8vw,7.2rem);margin:.22em 0 .2em}
+.directory-section{margin-block:1.6rem 2.4rem}.directory-section h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:.7rem}
+.directory-search{max-width:36rem;margin:1.3rem 0 0;display:grid;gap:.45rem}.directory-search label{font:700 .8rem/1.4 var(--mono)}.directory-search input{font:inherit;padding:.6rem .72rem;border:1px solid #827863;color:var(--ink);background:var(--white);border-radius:0}
+#directory-status{font-size:.9rem;color:var(--muted)}
+@media(max-width:720px){.hero,.feature{grid-template-columns:1fr}.evidence{border-left:0;border-top:1px solid var(--line)}.hero-note{max-width:37rem}.feature{border-left-width:3px}}
+@media(max-width:480px){.header-row{align-items:flex-start;flex-direction:column;padding-block:.7rem}.project-grid{grid-template-columns:1fr}.hero-links{align-items:flex-start}.footer{column-gap:.9rem}}
+</style></head>
 <body><a class="skip" href="#directory">Skip to directory</a>
-<header class="site-header"><div class="wrap header-row"><a class="wordmark" href="./">Digvijay Singh</a><nav aria-label="Main"><a href="./">Selected work</a><a href="projects.html" aria-current="page">All projects</a><a href="https://github.com/DDDD-433">GitHub</a></nav></div></header>
-<main class="wrap directory" id="directory"><header><p class="kicker">FULL DIRECTORY</p><h1>All projects</h1><p class="lead">Demos, source repositories, and prototypes. Not every project is a released app.</p><div class="directory-search" hidden><label for="filter">Find a project</label><input id="filter" type="search" placeholder="Try OCR, Windows, or Steam" autocomplete="off"><p id="directory-status" role="status" aria-live="polite"></p></div></header>
+<header class="site-header"><div class="wrap header-row"><a class="wordmark" href="./"><span class="monogram" aria-hidden="true">DS</span>Digvijay Singh</a><nav aria-label="Main"><a href="./">Selected work</a><a href="projects.html" aria-current="page">All projects</a><a href="https://github.com/DDDD-433">GitHub</a></nav></div></header>
+<main class="wrap directory" id="directory"><header><p class="kicker">INDEX / PROJECT FILES</p><h1>All <em>projects.</em></h1><p class="lead">Demos, source repositories, and prototypes. Not every project is a released app.</p><div class="directory-search" hidden><label for="filter">Find a project</label><input id="filter" type="search" placeholder="Try OCR, Windows, or Steam" autocomplete="off"><p id="directory-status" role="status" aria-live="polite"></p></div></header>
 <section class="directory-section"><h2>Featured</h2><div class="project-grid"><article><span class="kicker">Team prototype</span><h3><a href="https://github.com/DDDD-433/SightVault/tree/desktop/native-packaging">SightVault</a></h3><p>Private, offline screenshot search for Mac: semantic retrieval, exact OCR search, and local image analysis. The prepared demo passed 17 of 17 retrieval checks; Windows parity is unverified.</p></article>
 <article><span class="kicker">Public source, Windows build</span><h3><a href="https://github.com/DDDD-433/openmusic-studio">OpenMusic Studio</a></h3><p>Desktop workstation for local music generation, takes, playback, and WAV export. The unpacked Windows 1.0.0 build passed a live 15-second ACE-Step generation check. The source is public; model weights and installers are not included.</p></article>
 <article><span class="kicker">Mac research tool</span><h3><a href="https://github.com/DDDD-433/j-space-local">J-Space Local</a></h3><p>Packaged Jacobian Lens workbench. A pinned MiniCPM5-1B checkpoint validated execution, not interpretability quality.</p></article>
@@ -26,4 +62,30 @@
 <article><span class="kicker">Archive</span><h3><a href="https://github.com/DDDD-433/DDDD-433.github.io/blob/main/pyLibs4DSAndNobelLaureatesDataset%20(1).ipynb">Coursework and early experiments</a></h3><p>Original Nobel laureates notebook, MistralDataQuest, and older sentiment and visualization projects remain available in their original repositories.</p></article></div></section>
 <p id="no-projects" hidden>No matching projects. Try another search.</p></main>
 <footer class="wrap footer"><a href="./">Selected work</a><a href="pyLibs4DSAndNobelLaureatesDataset%20%281%29.html">Nobel laureates notebook</a><a href="https://huggingface.co/DDDDD-433">Hugging Face</a></footer>
-<script src="assets/directory.js" defer></script></body></html>
+<script id="directory-js">
+'use strict';
+const field = document.querySelector('#filter');
+const groups = [...document.querySelectorAll('.directory-section')];
+const empty = document.querySelector('#no-projects');
+const status = document.querySelector('#directory-status');
+const normalize = (text) => text.toLowerCase().normalize('NFKC').trim();
+const rows = groups.flatMap((group) =>
+  [...group.querySelectorAll('article')].map((item) => ({item, group, text: normalize(item.textContent)}))
+);
+function filterProjects() {
+  const words = normalize(field.value).split(/\s+/).filter(Boolean);
+  const shown = new Set();
+  let count = 0;
+  for (const row of rows) {
+    const match = words.every((word) => row.text.includes(word));
+    row.item.hidden = !match;
+    if (match) { shown.add(row.group); count += 1; }
+  }
+  for (const group of groups) group.hidden = !shown.has(group);
+  status.textContent = `${count} of ${rows.length} projects`;
+  empty.hidden = count !== 0;
+}
+field.closest('.directory-search').hidden = false;
+field.addEventListener('input', filterProjects);
+filterProjects();
+</script></body></html>
