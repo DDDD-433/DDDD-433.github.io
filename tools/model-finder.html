@@ -100,7 +100,7 @@ button:disabled { color:#555c54; cursor:default; opacity:.64 }
       <label>Task<select id="category" name="category"><option value="">All tasks</option></select></label>
       <label>Runtime<select id="runtime" name="runtime"><option value="">All runtimes</option></select></label>
       <label id="size-filter">Total parameters<select id="size" name="size"><option value="">Any size</option><option value="1">Up to 1B</option><option value="3">Up to 3B</option><option value="7">Up to 7B</option><option value="12">Up to 12B</option></select></label>
-      <label id="fit-filter" hidden>16 GB evidence<select id="fit" name="fit"><option value="">All statuses</option></select></label>
+      <label id="fit-filter" hidden>Memory evidence<select id="fit" name="fit"><option value="">Any evidence</option></select></label>
       <label>Sort<select id="sort" name="sort"><option value="size">Smallest first</option><option value="name">Name A–Z</option><option value="checked">Recently checked</option></select></label>
     </form>
     <div class="result-heading">
@@ -414,8 +414,8 @@ const viewLinks = [...document.querySelectorAll("[data-view]")];
 const pageSize = 20;
 const descriptions = {
   checkpoints: "Official checkpoints up to 12B total. INT4 figures estimate weight size, not runtime memory or available downloads.",
-  formats: "Official deployment artifacts for in-scope models. The 16 GB label describes the listed evidence, not a guarantee for every device or workload.",
-  exceptions: "Models with more than 12B total parameters. A documented packed format or a sparse architecture may make some setups practical; these are not part of the main catalog.",
+  formats: "Official deployment formats for in-scope models. A weight size does not include the additional memory needed to run the model.",
+  exceptions: "Models with more than 12B total parameters. Compare weight estimates with publisher-reported peaks. A peak describes the published setup, not a guarantee for your device or workload.",
 };
 const categories = {
   llm: "Language", vlm: "Vision-language", audio: "Audio", embedding: "Embedding",
@@ -425,6 +425,31 @@ const runtimes = {llama_cpp: "llama.cpp", mlx: "MLX", vllm: "vLLM", sglang: "SGL
 const pretty = value => value.replace(/[-_]/g, " ");
 const runtimeLabel = name => runtimes[name] || pretty(name);
 const sizeGB = value => value == null ? "Not recorded" : `${value} GB`;
+const memoryEvidence = {
+  "publisher-peak": "Publisher-reported peak",
+  "weights-only": "Weights only",
+  "no-figure": "No memory figure recorded",
+};
+const weightsOnly = new Set([
+  "derived-weight-only", "official-card-weight-only", "derived-packed-weight-estimate",
+  "estimated-weight-only", "estimated-int4-weight-only",
+]);
+function memoryType(row) {
+  if (row.memory == null) return "no-figure";
+  if (row.basis === "official-card-peak-at-100k-context") return "publisher-peak";
+  return weightsOnly.has(row.basis) ? "weights-only" : "no-figure";
+}
+function memoryMetric(row) {
+  switch (memoryType(row)) {
+    case "publisher-peak":
+      return metric("Publisher-reported peak", `${sizeGB(row.memory)} at 100k tokens`);
+    case "weights-only":
+      return metric("Weights only · no runtime figure", sizeGB(row.memory));
+    default:
+      return metric("Runtime memory", "Not recorded");
+  }
+}
+const legacyFit = new Set(["yes", "borderline", "no", "unknown", "conditional"]);
 const commercialLabel = value => value === true ? "Allowed by recorded license" :
   value === false ? "Not allowed by recorded license" : "Check source";
 const safeUrl = value => {
@@ -466,7 +491,7 @@ function resultRow(row, view) {
   summary.append(identity,
     metric("Task", categories[row.category] || row.category),
     metric("Total params", `${row.total}B`),
-    original ? metric("INT4 weights est.", sizeGB(row.memory.int4)) : metric("16 GB status", pretty(row.fit)));
+    original ? metric("INT4 weights est.", sizeGB(row.memory.int4)) : memoryMetric(row));
   const body = element("div", null, "detail-body");
   const fields = [
     ["Developer", row.developer], ["Family", row.family],
@@ -484,7 +509,7 @@ function resultRow(row, view) {
       ["Estimated weights only", Object.entries(row.memory).map(([k,v]) => `${k.toUpperCase()} ${sizeGB(v)}`).join(" · ")]);
   } else {
     fields.push(["Format", row.format], ["Related checkpoint", row.origin],
-      ["Recorded size / estimate", sizeGB(row.memory)], ["Memory evidence basis", pretty(row.basis)]);
+      ["Recorded memory figure", sizeGB(row.memory)], ["Memory evidence basis", pretty(row.basis)]);
   }
   const definition = element("dl");
   for (const [label, value] of fields) {
@@ -557,7 +582,11 @@ function update(state, hydrate) {
   if (hydrate) {
     options("category", rows.map(row => row.category), value => categories[value] || value);
     options("runtime", rows.flatMap(row => row.runtimes), runtimeLabel);
-    options("fit", original ? [] : rows.map(row => row.fit), pretty);
+    options("fit", original ? [] : Object.keys(memoryEvidence), value => memoryEvidence[value]);
+    // Keep old bookmarks exact without offering a yes/no fit shortcut for new searches.
+    if (!original && legacyFit.has(state.fit)) {
+      byId("fit").add(new Option(`Legacy filter: ${state.fit} (not verified fit)`, state.fit));
+    }
     for (const [key, id] of Object.entries(controls)) {
       const control = byId(id);
       control.value = state[key];
@@ -583,7 +612,7 @@ function update(state, hydrate) {
     if (state.category && state.category !== row.category) return false;
     if (state.runtime && !row.runtimes.includes(state.runtime)) return false;
     if (state.size && row.total > Number(state.size)) return false;
-    if (state.fit && state.fit !== row.fit) return false;
+    if (state.fit && state.fit !== (legacyFit.has(state.fit) ? row.fit : memoryType(row))) return false;
     const haystack = [row.id, row.name, row.developer, row.family, categories[row.category], row.license,
       row.format, row.origin, ...row.runtimes, ...row.runtimes.map(runtimeLabel)].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
