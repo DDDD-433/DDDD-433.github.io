@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a Jacobian Lens · J-Space Local</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ed;--ink:#181c17;--muted:#4e5649;--line:#c0c7ba;--green:#134935;--wash:#e1eadf;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{max-width:67rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}
+h1,h2,p{margin:0 0 .72rem}
+h1{font:700 clamp(2.35rem,7vw,4.7rem)/1.05 Georgia,serif;letter-spacing:-.047em}
+h2{font-size:1.2rem}
+header{padding-bottom:1.4rem;border-bottom:2px solid var(--ink);margin-bottom:1.4rem}
+header p{max-width:48rem}
+.kicker,legend,th,.eyebrow{font-weight:700}
+.kicker,.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:.11em;font-size:.75rem}
+.note,caption,small{color:var(--muted)}
+.note{padding:.65rem .8rem;background:var(--wash);border-inline-start:3px solid var(--green)}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem 1.3rem;margin-block:1rem}
+fieldset{margin:0;padding:.25rem 0 0;border:0}
+label{display:inline-block;padding:.2rem .4rem .2rem 0}
+select,button{font:inherit;color:inherit}
+select{border:1px solid var(--muted);background:white;padding:.25rem}
+:focus-visible{outline:3px solid #984025;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem}
+@media(max-width:51rem){.layout{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:.9rem;margin-bottom:.5rem}
+td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.45rem .25rem}
+tr.reference{background:#eceee8}
+.cell{width:100%;padding:.45rem;text-align:left;background:transparent;border:1px solid var(--line);cursor:pointer;min-height:3.5rem}
+.cell:hover,.cell[aria-pressed=true]{background:var(--wash);border-color:var(--green)}
+.cell[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green)}
+.cell small,.cell strong{display:block}
+.panel{border-top:1px solid var(--ink);padding-top:.7rem}
+dl{margin:.7rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .5rem}
+dt{color:var(--muted)}
+dd{margin:0;font-family:monospace;overflow-wrap:anywhere}
+details{margin-top:1.5rem;padding-block:.8rem;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+code{overflow-wrap:anywhere}
+a{color:var(--green)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">J-Space Local / Interactive explainer</p>
+<h1>Read a Jacobian Lens</h1>
+<p>Pick a cell to see which token comes out on top, then compare the transported readout with the same layer read directly. The final row uses the final residual in both modes.</p>
+<p class="note"><strong>Synthetic example.</strong> Two residual dimensions, four output tokens, hand-picked matrices and no normalization. Nothing here is from a trained checkpoint or a fitted lens.</p>
+</header>
+<noscript><p>This file needs JavaScript to calculate the interactive readout. No network connection is needed.</p></noscript>
+<div class="controls">
+<fieldset><legend>Source layer readout</legend>
+<label><input type="radio" name="mode" value="transport" checked> Transport with J</label>
+<label><input type="radio" name="mode" value="direct"> Read directly (J = I)</label>
+</fieldset>
+<div><label for="tracked"><strong>Track token</strong></label>
+<select id="tracked"><option>Paris</option><option>Rome</option><option>water</option><option>stone</option></select></div>
+</div>
+<div class="layout">
+<section aria-labelledby="grid-title">
+<p class="eyebrow">01 / Layer × position</p><h2 id="grid-title">Next-token readout</h2>
+<table>
+<caption>Columns are positions in the toy prefix. Each cell shows the top token and the selected token's rank.</caption>
+<thead><tr><th scope="col">Residual</th><th scope="col">After “France”</th><th scope="col">After “→”</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table>
+<p class="note" style="margin-top:.8rem">Try <strong>Layer 0 after “→”</strong>. It reads <strong>Rome</strong> directly but <strong>Paris</strong> after transport. Now pick the final residual and flip the switch again: that row does not use either Jacobian.</p>
+</section>
+<section class="panel" aria-labelledby="inspector-title">
+<p class="eyebrow">02 / Cell inspector</p><h2 id="inspector-title">Selected cell</h2>
+<p class="sr-only" id="announcement" role="status"></p>
+<p id="selection"></p>
+<dl id="arithmetic"></dl>
+<table>
+<caption>All four output tokens; probabilities use the full toy vocabulary.</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Token</th><th scope="col">Logit</th><th scope="col">Probability</th></tr></thead>
+<tbody id="distribution"></tbody>
+</table>
+</section>
+</div>
+<details>
+<summary>What carries over to the desktop app?</summary>
+<p>Transport uses <code>J × h</code> for a column vector, or <code>h @ J.T</code> for a row vector. The real app applies the selected model's final normalization and unembedding, and fits its Jacobians from local prompt data. This file skips normalization and uses unembedding rows <code>[1, 0], [0, 1], [-1, 0], [0, -1]</code> in token order Paris, Rome, water, stone. Exact tracked ranks are one plus the number of strictly higher logits; ties share a rank.</p>
+<p>Matching a final-row token does not prove that a model internally wrote that token or that a layer caused the prediction. <a href="https://github.com/DDDD-433/j-space-local/blob/main/docs/methodology.md">Read the project methodology</a> when online.</p>
+</details>
+</main>
+<script>
+"use strict";
+const vocabulary = ["Paris","Rome","water","stone"];
+const heads = [[1,0],[0,1],[-1,0],[0,-1]];
+const identity = [[1,0],[0,1]];
+const positions = ["after “France”","after “→”"];
+const layers = [
+  {label:"Layer 0", j:[[0,2],[1,0]], residuals:[[1.1,.4],[.2,1]]},
+  {label:"Layer 1", j:[[1,.6],[0,.6]], residuals:[[.5,.5],[.9,.7]]},
+  {label:"Final residual", j:null, residuals:[[1,.6],[2.1,.2]]}
+];
+let selected = [0,1];
+const matrix = document.querySelector("#matrix");
+const tracked = document.querySelector("#tracked");
+const describe = ([x,y]) => '[' + [x,y].map(n => Number(n.toFixed(6))).join(', ') + ']';
+const multiply = (rows,[x,y]) => rows.map(([a,b]) => a*x+b*y);
+function readout(layerIndex,position,mode) {
+  const layer = layers[layerIndex];
+  const h = layer.residuals[position];
+  const transform = mode === "transport" && layer.j ? layer.j : identity;
+  const v = multiply(transform,h);
+  const scores = multiply(heads,v);
+  const weights = scores.map(score => Math.exp(score - Math.max(...scores)));
+  const total = weights.reduce((sum,weight) => sum+weight,0);
+  const tokens = vocabulary.map((name,id) => ({
+    name,id,score:scores[id],
+    rank:1+scores.filter(other => other > scores[id]).length,
+    probability:weights[id]/total
+  })).sort((a,b) => b.score-a.score || a.id-b.id);
+  return {h,v,transform,tokens};
+}
+function render() {
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  layers.forEach((layer,l) => positions.forEach((position,p) => {
+    const {tokens} = readout(l,p,mode);
+    const rank = tokens.find(token => token.name === tracked.value).rank;
+    const leaders = tokens.filter(token => token.rank === 1).map(token => token.name).join(" / ");
+    const button = matrix.rows[l].cells[p+1].firstElementChild;
+    button.querySelector("strong").textContent = leaders;
+    button.querySelector("small").textContent = tracked.value + " #" + rank;
+    button.setAttribute("aria-label", layer.label+" "+position+": "+leaders+" on top; "+tracked.value+" rank "+rank);
+    button.setAttribute("aria-pressed", String(l === selected[0] && p === selected[1]));
+  }));
+  const [l,p] = selected;
+  const {h,v,transform,tokens} = readout(l,p,mode);
+  const operation = layers[l].j ? (mode === "transport" ? "Jacobian transport" : "Direct source readout") : "Final readout (no transport)";
+  const selection = layers[l].label+" "+positions[p]+" · "+operation;
+  document.querySelector("#selection").textContent = selection;
+  document.querySelector("#announcement").textContent = selection+". "+tracked.value+" rank "+tokens.find(token => token.name === tracked.value).rank+".";
+  document.querySelector("#arithmetic").replaceChildren(...[
+    ["Input h",describe(h)],["Matrix","["+transform.map(describe).join(", ")+"]"],["Readout vector",describe(v)]
+  ].flatMap(([key,value]) => [element("dt",key),element("dd",value)]));
+  document.querySelector("#distribution").replaceChildren(...tokens.map(token => {
+    const row = element("tr");
+    if (token.name === tracked.value) row.className = "reference";
+    for (const value of [token.rank,token.name,token.score.toFixed(2),(token.probability*100).toFixed(2)+"%"]) row.append(element("td",value));
+    return row;
+  }));
+}
+function element(type,value="") {
+  const node = document.createElement(type);
+  node.textContent = value;
+  return node;
+}
+layers.forEach((layer,l) => {
+  const row = element("tr");
+  if (!layer.j) row.className = "reference";
+  const heading = element("th",layer.label);
+  heading.scope = "row";
+  row.append(heading);
+  positions.forEach((_,p) => {
+    const cell = element("td");
+    const button = element("button");
+    button.type = "button";
+    button.className = "cell";
+    button.append(element("strong"),element("small"));
+    button.addEventListener("click",() => { selected = [l,p]; render(); });
+    cell.append(button);
+    row.append(cell);
+  });
+  matrix.append(row);
+});
+for (const node of document.querySelectorAll('input[name="mode"], #tracked')) node.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

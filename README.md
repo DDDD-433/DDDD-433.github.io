@@ -2,7 +2,15 @@
 
 Local AI, edge inference, and data visualization. This catalog distinguishes public projects, team work, local builds, and prototypes.
 
-[Browse the project page](./projects.html) · [GitHub repositories](https://github.com/DDDD-433?tab=repositories) · [Hugging Face](https://huggingface.co/DDDDD-433)
+[Visit the portfolio](https://dddd-433.github.io/) · [Browse all projects](https://dddd-433.github.io/projects.html) · [GitHub repositories](https://github.com/DDDD-433?tab=repositories) · [Hugging Face](https://huggingface.co/DDDDD-433)
+
+## Try without installing anything
+
+- [Open Model Finder](https://dddd-433.github.io/tools/model-finder.html): filter model records, deployment variants, and exceptions with source evidence.
+- [Jacobian Lens workbench](https://dddd-433.github.io/tools/lens-workbench.html): explore explicit toy arithmetic; this is not a model run.
+- [Steam Audience Lifecycles](https://dddd-433.github.io/tools/steam-audience.html): open the monthly evidence behind each chart.
+
+These are checked-in static snapshots of the respective repositories. The [original course notebook](./pyLibs4DSAndNobelLaureatesDataset%20%281%29.html) is still available.
 
 ## Featured
 
